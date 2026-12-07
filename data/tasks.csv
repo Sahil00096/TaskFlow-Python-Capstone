@@ -1,0 +1,4 @@
+task_id,title,description,category,priority,status,created_date,due_date,completed_date
+101,Learn Python,Learn pandas,Education,Medium,Pending,2026-12-07,2016-12-20,
+102,Complete Assignment,Assigment python,Education,Medium,Completed,2026-12-07,2026-12-1,2026-12-07
+103,Exercise,Health,Health,Low,In Progress,2026-12-07,2026-12-7,

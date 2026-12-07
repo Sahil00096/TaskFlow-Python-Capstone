@@ -1,0 +1,59 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | TaskFlow{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+
+    <div class="mb-4">
+        <h2>Dashboard</h2>
+        <p class="text-muted">Welcome to your TaskFlow productivity dashboard!</p>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-3">
+            <div class="card shadow-sm p-3">
+                <h6 class="text-muted">Total Tasks</h6>
+                <h2>{{ total_tasks }}</h2>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm p-3">
+                <h6 class="text-muted">Completed</h6>
+                <h2 class="text-success">{{ completed_tasks }}</h2>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm p-3">
+                <h6 class="text-muted">Pending</h6>
+                <h2 class="text-warning">{{ pending_tasks }}</h2>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm p-3">
+                <h6 class="text-muted">Overdue</h6>
+                <h2 class="text-danger">{{ overdue_tasks }}</h2>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Task Overview -->
+    <div class="card shadow-sm p-4">
+        <h5>Task Overview</h5>
+        <p class="text-muted">
+            Track your tasks, manage priorities, and improve your productivity.
+        </p>
+
+        <a href="/tasks" class="btn btn-primary">Manage Tasks</a>
+        <a href="/analytics" class="btn btn-outline-primary ms-2">View Analytics</a>
+    </div>
+
+</div>
+{% endblock %}

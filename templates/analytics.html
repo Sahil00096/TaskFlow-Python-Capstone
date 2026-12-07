@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% block title %}Analytics | TaskFlow{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <div class="mb-4">
+        <h2>Productivity Analytics</h2>
+        <p class="text-muted">
+            Analyze your productivity and task completion performance.
+        </p>
+    </div>
+
+    <!-- Analytics Cards -->
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-4">
+            <div class="card shadow-sm p-3">
+                <h6 class="text-muted">Completion Rate</h6>
+                <h2 class="text-success">{{ completion_rate }}%</h2>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm p-3">
+                <h6 class="text-muted">Total Tasks</h6>
+                <h2>{{ total_tasks }}</h2>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm p-3">
+                <h6 class="text-muted">Completed Tasks</h6>
+                <h2 class="text-primary">{{ completed_tasks }}</h2>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Charts -->
+    <div class="row g-4">
+
+        <div class="col-md-6">
+            <div class="card shadow-sm p-3">
+                <h5>Task Status Distribution</h5>
+                <canvas id="statusChart"></canvas>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card shadow-sm p-3">
+                <h5>Priority Distribution</h5>
+                <canvas id="priorityChart"></canvas>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+<script id="status-data" type="application/json">
+    {{ status_data | tojson }}
+</script>
+
+<script id="priority-data" type="application/json">
+    {{ priority_data | tojson }}
+</script>
+
+
+<script>
+
+    const statusData = JSON.parse(
+        document.getElementById('status-data').textContent
+    );
+
+    const priorityData = JSON.parse(
+        document.getElementById('priority-data').textContent
+    );
+
+    new Chart(document.getElementById('statusChart'), {
+        type: 'bar',
+        data: {
+            labels: Object.keys(statusData),
+            datasets: [{
+                label: 'Number of Tasks',
+                data: Object.values(statusData)
+            }]
+        },
+        options: {
+            responsive: true
+        }
+    });
+
+    new Chart(document.getElementById('priorityChart'), {
+        type: 'pie',
+        data: {
+            labels: Object.keys(priorityData),
+            datasets: [{
+                data: Object.values(priorityData)
+            }]
+        },
+        options: {
+            responsive: true
+        }
+    });
+
+</script>
+
+
+{% endblock %}
